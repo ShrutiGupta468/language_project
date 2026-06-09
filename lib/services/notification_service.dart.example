@@ -1,0 +1,29 @@
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+class NotificationService {
+  static const _fcmEndpoint = 'https://fcm.googleapis.com/fcm/send';
+  static const _serverKey = 'YOUR_SERVER_KEY'; // Replace with FCM server key
+
+  static Future<void> sendPushNotification(
+    String toToken, {
+    required String title,
+    required String body,
+  }) async {
+    await http.post(
+      Uri.parse(_fcmEndpoint),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'key=$_serverKey',
+      },
+      body: jsonEncode({
+        'to': toToken,
+        'notification': {
+          'title': title,
+          'body': body,
+        },
+        'priority': 'high',
+      }),
+    );
+  }
+}
